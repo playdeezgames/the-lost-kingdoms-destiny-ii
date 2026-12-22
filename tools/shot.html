@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- Screenshot harness (not shipped): plays the real build in a full-window frame for headless Chrome's
+     --screenshot. tools/make_shots.sh serves it beside the build as shot.html?scene=<name>. -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0c0c0c;overflow:hidden}iframe{width:100vw;height:100vh;border:0;display:block}
+#cover{height:500px;display:flex;flex-direction:column;justify-content:center;color:#ccc;font:20px/1.5 Consolas,"DejaVu Sans Mono",monospace;text-align:center}
+#cover pre{margin:0 auto;font:17px/1.15 Consolas,"DejaVu Sans Mono",monospace;color:#0ff;text-align:left}
+#cover p{margin:26px 0 0}#cover .go{color:#6c8cff}</style></head>
+<body><script>
+const LEO = ["Ok", "Embark!", "Talk...", "Master Leo"], THALIA = [...LEO, "Do you have any", "Take package labeled \"To Thalia", "You can count"];
+const SCENES = { cover: [], title: [], home: ["Ok", "Embark!"], task: THALIA.slice(0, 6),
+  lane: [...THALIA, "I will!", "Move...", "North"], delivery: [...THALIA, "I will!", "Move...", "North", "Move...", "East", "Move...", "South", "Talk...", "Thalia"] };
+localStorage.clear();
+const scene = new URLSearchParams(location.search).get("scene");
+const f = document.createElement("iframe");
+f.src = "index.html";
+const shoot = () => {
+  const d = f.contentDocument.getElementById("choices");
+  if (!d || !d.children.length) return setTimeout(shoot, 50);
+  if (scene === "cover") {
+    const art = f.contentWindow.eval("TITLE_ART");
+    document.body.innerHTML = '<div id="cover"></div>';
+    const c = document.getElementById("cover");
+    for (const a of art) { const e = document.createElement("pre"); e.textContent = a.slice(1); c.append(e); }
+    c.insertAdjacentHTML("beforeend", "<p>The Most Cliché Plotline Ever!</p><p class=go>&gt; Embark!</p>");
+    return;
+  }
+  for (const text of SCENES[scene]) [...d.children].find((b) => b.textContent.startsWith(text)).click();
+  f.focus(); d.firstChild.focus();
+  f.contentWindow.scrollTo(0, 0);
+};
+f.onload = shoot;
+document.body.append(f);
+</script></body></html>
