@@ -1,4 +1,4 @@
-<!-- DRAFT, December 22, 2026: waiting for the user's approval.
+<!-- Page copy and cover approved by the user December 22, 2026 ("Approve all three").
 Page: https://thegrumpygamedev.itch.io/the-lost-kingdoms-destiny-ii (Improve My Game Jam 27, 2023). Paste from the Latest version line down; nothing here is published by the repo.
 Changed in the author's own text: "Lord Malus" is now "Dar Klordicus", his name in the last 2023 build, and "text adventure game" is "text adventure".
 Page settings: kind HTML, played in browser, "Click to launch in fullscreen", mobile friendly, custom noun "Metaphor", AI disclosure Yes (Text already ticked; add Code), external link "Latest version (GitHub Pages)" to https://playdeezgames.github.io/the-lost-kingdoms-destiny-ii/ . Status stays Canceled unless the user says otherwise. Remove the 2023 Windows, macOS and Linux downloads (the rule for ports). -->
